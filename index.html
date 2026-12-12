@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C-OJ · C 语言智能刷题平台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='23' font-size='19' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="container">
+
+    <section class="hero">
+      <span class="hero-kicker">学 · 练 · 诊 &nbsp;闭环训练</span>
+      <h1>Welcome To C-OJ</h1>
+      <p class="hero-sub">
+        面向 C 语言初学者的在线刷题平台。每道题提交后立即判分，答错不只是一句“错误”，
+        而是告诉你<strong>正确答案是什么、为什么、错在哪里</strong>。
+      </p>
+      <p class="hero-slogan">专注小细节，积累小进步</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="problems.html">开始刷题 →</a>
+        <a class="btn btn-ghost" href="knowledge.html">浏览知识点</a>
+      </div>
+    </section>
+
+    <div class="stat-grid" id="stat-grid"></div>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>开始使用</h2>
+        <span class="muted">三个入口，覆盖完整的学习闭环</span>
+      </div>
+      <div class="entry-grid">
+        <a class="entry" href="problems.html">
+          <div class="entry-icon">✎</div>
+          <h3>题库刷题</h3>
+          <p>单选、多选、填空、读程序写输出，提交后当场判对错，并给出解析。</p>
+        </a>
+        <a class="entry" href="knowledge.html">
+          <div class="entry-icon">◈</div>
+          <h3>知识点体系</h3>
+          <p>覆盖大一 C 语言全部章节，实时显示每个知识点的掌握度，找出薄弱环节。</p>
+        </a>
+        <a class="entry" href="records.html">
+          <div class="entry-icon">▤</div>
+          <h3>我的记录</h3>
+          <p>做题进度、正确率、错题本与薄弱知识点排行，一眼看清该补哪里。</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>从这里开始</h2>
+        <span class="muted">几道入门题，先找找感觉</span>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="ptable" id="starter-table">
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+(function () {
+  renderChrome('home');
+
+  // ---- 统计 ----
+  var ov = COJ.overview();
+  document.getElementById('stat-grid').innerHTML =
+    '<div class="stat-card"><div class="stat-num">' + ov.total + '</div><div class="stat-label">题库题目总数</div></div>' +
+    '<div class="stat-card"><div class="stat-num">' + ov.attemptedCount + '<small>/ ' + ov.total + '</small></div><div class="stat-label">已尝试的题目</div></div>' +
+    '<div class="stat-card"><div class="stat-num">' + ov.solvedCount + '</div><div class="stat-label">已通过的题目</div></div>' +
+    '<div class="stat-card"><div class="stat-num">' + ov.accuracy + '<small>%</small></div><div class="stat-label">提交正确率</div></div>';
+
+  // ---- 推荐入门题：没做过的优先，难度 1 优先 ----
+  var pool = PROBLEMS.slice();
+  pool.sort(function (a, b) {
+    var sa = COJ.statsFor(a.id), sb = COJ.statsFor(b.id);
+    var da = sa.solved ? 1 : 0, db = sb.solved ? 1 : 0;
+    if (da !== db) return da - db;
+    if (a.difficulty !== b.difficulty) return a.difficulty - b.difficulty;
+    return a.id < b.id ? -1 : 1;
+  });
+  var picks = pool.slice(0, 5);
+
+  var rows = picks.map(function (p) {
+    var st = COJ.statsFor(p.id);
+    var statusHtml = st.solved
+      ? '<span class="badge badge-ok">已通过</span>'
+      : st.attempts > 0
+        ? '<span class="badge badge-bad">未通过</span>'
+        : '<span class="badge badge-plain">未做</span>';
+    return '<tr>' +
+      '<td class="cell-id">' + p.id + '</td>' +
+      '<td class="cell-title"><a href="problem.html?id=' + p.id + '">' + esc(p.title) + '</a></td>' +
+      '<td><span class="badge badge-kp">' + esc(COJ.kpName(p.kp)) + '</span></td>' +
+      '<td><span class="badge badge-d' + p.difficulty + '">' + COJ.diffLabel(p.difficulty) + '</span></td>' +
+      '<td>' + statusHtml + '</td>' +
+      '<td class="cell-right"><a class="btn btn-sm btn-outline" href="problem.html?id=' + p.id + '">去做题</a></td>' +
+      '</tr>';
+  }).join('');
+
+  document.querySelector('#starter-table tbody').innerHTML = rows;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的记录 · C-OJ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='23' font-size='19' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="container">
+
+    <div class="section-title" style="margin-bottom:16px">
+      <h2>我的记录</h2>
+      <span class="muted" id="ov-summary"></span>
+    </div>
+
+    <div class="stat-grid" id="ov-stats" style="margin-top:0"></div>
+
+    <div class="section">
+      <div class="section-title">
+        <h2>薄弱知识点</h2>
+        <span class="muted">按错题数排序，建议优先补这些</span>
+      </div>
+      <div class="card">
+        <div class="card-body" id="weak-host"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <h2>错题本</h2>
+        <span class="muted" id="wrong-summary"></span>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="ptable">
+            <thead>
+              <tr>
+                <th>题号</th>
+                <th>题目</th>
+                <th>知识点</th>
+                <th>难度</th>
+                <th class="cell-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="wrong-rows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="wrong-empty" style="display:none">
+          <div class="empty-icon">✓</div>
+          <p>还没有错题。去<a href="problems.html">题库</a>做几道题吧</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <h2>提交记录</h2>
+        <span class="muted">最近 20 次</span>
+        <button class="btn btn-sm btn-outline" id="btn-clear" style="margin-left:auto">清空本机记录</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="ptable">
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>题号</th>
+                <th>题目</th>
+                <th>结果</th>
+              </tr>
+            </thead>
+            <tbody id="sub-rows"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="sub-empty" style="display:none">
+          <div class="empty-icon">◌</div>
+          <p>还没有提交记录</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/records.js"></script>
+</body>
+</html>

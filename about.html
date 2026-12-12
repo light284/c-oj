@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 · C-OJ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='23' font-size='19' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="container">
+
+    <div class="section-title" style="margin-bottom:16px">
+      <h2>关于本项目</h2>
+      <span class="muted">C 语言智能训练平台 · 第一版（基础版）</span>
+    </div>
+
+    <div class="about-grid">
+
+      <div class="about-block">
+        <h3>项目背景与痛点</h3>
+        <p>
+          在高校 C 语言学习中，初学者普遍面临语法抽象、逻辑难懂的问题。传统题库系统只能判断“对错”，
+          缺乏对错误根本原因的溯源；学生在课后遇到问题时，往往面临答疑不及时的困境，导致学习挫败感强、容易放弃。
+        </p>
+      </div>
+
+      <div class="about-block">
+        <h3>本项目做什么</h3>
+        <p>
+          开发一个面向 C 语言初学者的智能学习与训练网站。平台提供结构化的题库与知识点体系，
+          每道题提交后立即判分，并给出<strong>正确答案、解析与常见误区</strong>，
+          打造「学 — 练 — 诊」的闭环学习体验。
+        </p>
+      </div>
+
+      <div class="about-block">
+        <h3>第一版已实现</h3>
+        <ul>
+          <li>题库列表：按知识点 / 难度 / 状态筛选，支持搜索</li>
+          <li>作答与判分：单选、多选、填空、读程序写输出，提交后立即判对错</li>
+          <li>错因反馈：正确答案、你的答案、逐题解析、常见误区</li>
+          <li>知识点体系：12 个知识点，实时掌握度可视化</li>
+          <li>学习记录：正确率、题库完成度、薄弱知识点排行、错题本</li>
+          <li>纯前端实现：断网可用，双击 <code>start.bat</code> 即可运行</li>
+        </ul>
+      </div>
+
+      <div class="about-block">
+        <h3>下一步计划</h3>
+        <ul>
+          <li><strong>编程题判题</strong>：编译学生提交的 C 代码，跑测试用例，返回 AC/WA/CE/TLE</li>
+          <li><strong>AI 错题诊断 Agent</strong>：结合错题数据与知识点命中情况，生成个性化诊断报告</li>
+          <li><strong>AI 引导式问答导师</strong>：不直接给答案，用苏格拉底式提问一步步引导</li>
+          <li><strong>游戏化机制</strong>：积分、段位、闯关，把刷题变成游戏</li>
+        </ul>
+      </div>
+
+      <div class="about-block">
+        <h3>技术栈</h3>
+        <p>第一版刻意选择零依赖方案：不装数据库、不装框架、不用构建工具，保证任何一台电脑上都能直接运行、现场演示不出岔子。</p>
+        <div class="tech-tags">
+          <span class="badge badge-kp">HTML</span>
+          <span class="badge badge-kp">CSS</span>
+          <span class="badge badge-kp">原生 JavaScript</span>
+          <span class="badge badge-kp">localStorage</span>
+          <span class="badge badge-kp">Node.js 静态服务</span>
+          <span class="badge badge-plain">零外部依赖</span>
+        </div>
+      </div>
+
+      <div class="about-block">
+        <h3>当前题库规模</h3>
+        <p id="about-scale">—</p>
+      </div>
+
+    </div>
+
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+(function () {
+  renderChrome('about');
+  var byKp = {};
+  PROBLEMS.forEach(function (p) { byKp[p.kp] = (byKp[p.kp] || 0) + 1; });
+  var byType = { single: 0, multiple: 0, blank: 0 };
+  PROBLEMS.forEach(function (p) { byType[p.type]++; });
+  document.getElementById('about-scale').innerHTML =
+    '共 <b>' + PROBLEMS.length + '</b> 道题，覆盖 <b>' + KP_LIST.length + '</b> 个知识点：' +
+    '单选 ' + byType.single + ' 道、多选 ' + byType.multiple + ' 道、填空 ' + byType.blank + ' 道。' +
+    '题目内容对齐大一 C 语言教学大纲，每道题都有解析。';
+})();
+</script>
+</body>
+</html>

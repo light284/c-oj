@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识点 · C-OJ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='23' font-size='19' font-family='monospace' font-weight='bold' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="site-header"></div>
+
+<main>
+  <div class="container">
+
+    <div class="section-title" style="margin-bottom:16px">
+      <h2>知识点体系</h2>
+      <span class="muted" id="kp-summary"></span>
+    </div>
+
+    <div class="kp-grid" id="kp-grid"></div>
+
+    <div class="card" style="margin-top:24px">
+      <div class="card-body">
+        <p class="small muted" style="line-height:1.9">
+          说明：掌握度 = 该知识点下<strong>已答对的题目数 ÷ 该知识点题目总数</strong>。
+          做错的题会在这里留下痕迹，配合「我的记录」里的错题本一起看效果最好。
+        </p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/store.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+(function () {
+  renderChrome('knowledge');
+
+  var stats = COJ.kpStats();
+  var totalQ = PROBLEMS.length;
+  var totalSolved = stats.reduce(function (s, k) { return s + k.solved; }, 0);
+
+  document.getElementById('kp-summary').textContent =
+    KP_LIST.length + ' 个知识点 · ' + totalQ + ' 道题 · 总体掌握度 ' +
+    (totalQ ? Math.round((totalSolved / totalQ) * 100) : 0) + '%';
+
+  document.getElementById('kp-grid').innerHTML = stats.map(function (k) {
+    var cls = k.mastery >= 70 ? 'ok' : k.mastery >= 40 ? 'warn' : 'bad';
+    if (k.attempted === 0) cls = 'warn';
+    return '<div class="kp-item">' +
+      '<div class="kp-top">' +
+      '<span class="kp-name">' + esc(k.name) + '</span>' +
+      '<span class="badge badge-plain">' + k.total + ' 题</span>' +
+      '</div>' +
+      '<p class="kp-desc">' + esc(k.desc) + '</p>' +
+      '<div class="kp-foot">' +
+      '<div class="bar"><div class="bar-fill ' + cls + '" style="width:' + k.mastery + '%"></div></div>' +
+      '<span class="small muted">' + k.solved + '/' + k.total + ' · ' + k.mastery + '%</span>' +
+      '</div>' +
+      '<div class="kp-foot" style="margin-top:10px">' +
+      '<span class="small muted">已做 ' + k.attempted + ' 题</span>' +
+      '<a class="btn btn-sm btn-outline" style="margin-left:auto" href="problems.html?kp=' + k.id + '">去练习 →</a>' +
+      '</div>' +
+      '</div>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
