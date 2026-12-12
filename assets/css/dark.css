@@ -1,0 +1,501 @@
+/* ============================================================
+ *  C-OJ 深色主题覆盖层
+ *  加载顺序必须在 style.css 之后。
+ *
+ *  设计思路：
+ *   - style.css 里绝大部分颜色走 CSS 变量，所以这里只要重新定义 :root，
+ *     卡片、文字、边框、徽标、结果面板就会自动跟着变暗。
+ *   - 剩下少量写死的浅色（#fff、#f8fafc 之类）在这里逐条覆盖。
+ *   - 额外加了背景光晕、输入框占位符、原生控件配色等细节。
+ * ============================================================ */
+
+:root {
+  /* 让原生下拉框、滚动条、日期选择器等跟随深色 */
+  color-scheme: dark;
+
+  --bg: #0a0f1a;
+  --glow-1: rgba(61, 118, 255, 0.18);
+  --glow-2: rgba(126, 87, 255, 0.12);
+
+  --surface: #121a2b;
+  --surface-2: #172032;
+  --surface-3: #1d2a41;
+
+  --ink: #e8eefc;
+  --ink-2: #c3cfe6;
+  --muted: #8697b3;
+  --line: #26334a;
+  --line-2: #1e2a3e;
+
+  --brand: #4d8dff;
+  --brand-dk: #86b4ff;
+  --brand-soft: rgba(77, 141, 255, 0.16);
+
+  --ok: #34d399;
+  --ok-text: #6ee7b7;
+  --ok-soft: rgba(52, 211, 153, 0.13);
+  --ok-line: rgba(52, 211, 153, 0.34);
+
+  --bad: #f87171;
+  --bad-text: #fca5a5;
+  --bad-soft: rgba(248, 113, 113, 0.13);
+  --bad-line: rgba(248, 113, 113, 0.34);
+
+  --warn: #fbbf24;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow: 0 10px 34px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------------- 页面底色：深色 + 两团光晕 ---------------- */
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(1100px 540px at 10% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(900px 500px at 94% 2%, var(--glow-2), transparent 62%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+input::placeholder {
+  color: #61708b;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* ---------------- 顶栏 ---------------- */
+.site-header {
+  background: rgba(10, 15, 26, 0.78);
+  backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+
+.user-chip {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+.user-chip:hover {
+  background: rgba(77, 141, 255, 0.09);
+  border-color: rgba(77, 141, 255, 0.5);
+  color: var(--ink);
+}
+
+.user-dot {
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.16);
+}
+
+.site-footer {
+  background: rgba(7, 11, 20, 0.5);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------------- Hero ---------------- */
+.hero {
+  background-image: radial-gradient(820px 380px at 16% -30%, rgba(77, 141, 255, 0.62) 0%, transparent 60%),
+    radial-gradient(680px 400px at 92% 130%, rgba(139, 92, 246, 0.4) 0%, transparent 62%),
+    linear-gradient(135deg, #0d1730 0%, #101d3d 48%, #16305e 100%);
+  border: 1px solid rgba(120, 165, 255, 0.22);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+
+.hero .hero-sub {
+  color: #bccbea;
+}
+
+.hero .hero-sub strong {
+  color: #fff;
+}
+
+.hero-slogan {
+  color: #8ea4cc;
+}
+
+.hero-kicker {
+  color: #b6cdf7;
+}
+
+/* ---------------- 按钮 ---------------- */
+.btn {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4d8dff, #2f68e0);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(77, 141, 255, 0.35);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #6ba0ff, #3d76ee);
+  color: #fff;
+}
+
+/* 首页 Hero 上的浅色按钮保持浅色，深底反白更醒目 */
+.btn-light {
+  background: #eef4ff;
+  color: #0b1220;
+}
+
+.btn-light:hover {
+  background: #ffffff;
+  color: #0b1220;
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+.btn-outline:hover {
+  border-color: rgba(77, 141, 255, 0.55);
+  color: var(--brand-dk);
+  background: rgba(77, 141, 255, 0.09);
+}
+
+/* ---------------- 卡片 ---------------- */
+.stat-card {
+  background: var(--surface);
+  border-color: var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.entry {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.entry:hover {
+  color: var(--ink);
+  border-color: rgba(77, 141, 255, 0.5);
+  box-shadow: 0 12px 34px rgba(77, 141, 255, 0.16);
+}
+
+.entry-icon {
+  background: var(--brand-soft);
+  color: var(--brand-dk);
+}
+
+.kp-item,
+.about-block {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.about-block code {
+  background: rgba(77, 141, 255, 0.14);
+  color: #a9c7ff;
+}
+
+/* ---------------- 徽标 ---------------- */
+.badge-kp {
+  background: var(--brand-soft);
+  color: #9dc0ff;
+}
+
+.badge-d1 {
+  background: rgba(52, 211, 153, 0.14);
+  color: #6ee7b7;
+}
+
+.badge-d2 {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fcd34d;
+}
+
+.badge-d3 {
+  background: rgba(248, 113, 113, 0.14);
+  color: #fca5a5;
+}
+
+.badge-plain {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--muted);
+}
+
+/* ---------------- 表格 ---------------- */
+table.ptable th {
+  background: var(--surface-2);
+  border-bottom-color: var(--line);
+  color: var(--muted);
+}
+
+table.ptable td {
+  border-bottom-color: var(--line-2);
+  color: var(--ink-2);
+}
+
+table.ptable tbody tr:hover {
+  background: rgba(255, 255, 255, 0.028);
+}
+
+.cell-title a {
+  color: var(--ink);
+}
+
+.cell-title a:hover {
+  color: var(--brand-dk);
+}
+
+.status-none {
+  background: #475569;
+}
+
+.status-ok {
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.14);
+}
+
+.status-bad {
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.14);
+}
+
+/* ---------------- 筛选区 ---------------- */
+.filters {
+  background: var(--surface-2);
+  border-bottom-color: var(--line-2);
+}
+
+.chip {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+.chip:hover {
+  border-color: rgba(77, 141, 255, 0.5);
+  color: var(--brand-dk);
+}
+
+.chip.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.search-input {
+  background: var(--surface-3);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.search-input:focus {
+  border-color: rgba(77, 141, 255, 0.65);
+  box-shadow: 0 0 0 3px rgba(77, 141, 255, 0.18);
+}
+
+select.search-input option {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* ---------------- 代码块 ---------------- */
+.code-block {
+  background: #070d19;
+  color: #dbe6f7;
+  border-color: var(--line);
+}
+
+.code-block .c-kw {
+  color: #8ab4ff;
+}
+
+.code-block .c-str {
+  color: #7ee2a8;
+}
+
+.code-block .c-num {
+  color: #ffa3a3;
+}
+
+.code-block .c-cmt {
+  color: #5c6b85;
+}
+
+/* ---------------- 选项 ---------------- */
+.option {
+  background: rgba(255, 255, 255, 0.02);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+
+.option:hover {
+  border-color: rgba(77, 141, 255, 0.55);
+  background: rgba(77, 141, 255, 0.07);
+  color: var(--ink);
+}
+
+.option-key {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--ink-2);
+}
+
+.option.selected {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+
+.option.selected .option-key {
+  background: var(--brand);
+  color: #fff;
+}
+
+.option.right {
+  border-color: rgba(52, 211, 153, 0.7);
+  background: rgba(52, 211, 153, 0.1);
+  color: var(--ok-text);
+}
+
+.option.right .option-key {
+  background: #10b981;
+  color: #04211a;
+}
+
+.option.wrong {
+  border-color: rgba(248, 113, 113, 0.7);
+  background: rgba(248, 113, 113, 0.1);
+  color: var(--bad-text);
+}
+
+.option.wrong .option-key {
+  background: #ef4444;
+  color: #2a0606;
+}
+
+/* ---------------- 填空 ---------------- */
+.blank-input {
+  background: var(--surface-3);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.blank-input:focus {
+  border-color: rgba(77, 141, 255, 0.65);
+  box-shadow: 0 0 0 3px rgba(77, 141, 255, 0.18);
+}
+
+.blank-input.correct {
+  border-color: rgba(52, 211, 153, 0.7);
+  background: rgba(52, 211, 153, 0.1);
+  color: var(--ok-text);
+}
+
+.blank-input.incorrect {
+  border-color: rgba(248, 113, 113, 0.7);
+  background: rgba(248, 113, 113, 0.1);
+  color: var(--bad-text);
+}
+
+.blank-hint {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+/* ---------------- 结果面板 ---------------- */
+.result-body {
+  background: var(--surface);
+}
+
+.result-row + .result-row {
+  border-top-color: var(--line-2);
+}
+
+.result-val {
+  color: var(--ink-2);
+}
+
+.result-val.ok-text {
+  color: var(--ok-text);
+}
+
+.result-val.bad-text {
+  color: var(--bad-text);
+}
+
+.result-icon {
+  color: #04150f;
+}
+
+.result-panel.bad .result-icon {
+  color: #260606;
+}
+
+.explain-box {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--line-2);
+  border-left-color: var(--brand);
+}
+
+.explain-box h4 {
+  color: var(--brand-dk);
+}
+
+.explain-box p {
+  color: var(--ink-2);
+}
+
+.pitfall-box {
+  background: rgba(251, 191, 36, 0.08);
+  border-color: rgba(251, 191, 36, 0.28);
+  color: #fcd34d;
+}
+
+.pitfall-box b {
+  color: #fde68a;
+}
+
+/* ---------------- 进度条 ---------------- */
+.bar {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bar-fill {
+  background: linear-gradient(90deg, #6ba0ff, #3b82f6);
+}
+
+.bar-fill.ok {
+  background: linear-gradient(90deg, #4ade80, #10b981);
+}
+
+.bar-fill.warn {
+  background: linear-gradient(90deg, #fcd34d, #f59e0b);
+}
+
+.bar-fill.bad {
+  background: linear-gradient(90deg, #fb7185, #ef4444);
+}
+
+/* 结果条标题：原样式把文字写死成深绿/深红，深色底上会看不清 */
+.result-panel.ok .result-head {
+  background: var(--ok-soft);
+  color: var(--ok-text);
+}
+
+.result-panel.bad .result-head {
+  background: var(--bad-soft);
+  color: var(--bad-text);
+}
+
+/* ---------------- 细节 ---------------- */
+::selection {
+  background: rgba(77, 141, 255, 0.35);
+  color: #fff;
+}
+
+* {
+  scrollbar-color: #2b3a55 transparent;
+}
